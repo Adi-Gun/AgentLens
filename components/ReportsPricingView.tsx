@@ -224,7 +224,7 @@ export default function ReportsPricingView({
         </div>
 
         {/* Agency White-Label & Alerts Form */}
-        <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-5 space-y-5 no-print">
+        <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-5 space-y-6 no-print">
           <form onSubmit={handleSaveAgency} className="space-y-4">
             <h2 className="text-base font-semibold text-slate-900">
               {isEn ? 'White-Label & Alert Settings' : 'Konfigurasi White-Label & Alert'}
@@ -291,6 +291,33 @@ export default function ReportsPricingView({
                 : 'Simpan Pengaturan Alert'}
             </button>
           </form>
+
+          <div className="border-t border-slate-200 pt-5 space-y-3">
+            <h2 className="text-base font-semibold text-slate-900">
+              {isEn ? 'Account & Gemini API Settings' : 'Pengaturan Akun & Kunci API Gemini'}
+            </h2>
+            <div className="rounded-lg bg-slate-50 p-3.5 space-y-2 text-xs text-slate-700">
+              <div className="flex justify-between">
+                <span className="text-slate-500">Akun Login:</span>
+                <span className="font-medium text-slate-900">aadi.gunawan17@gmail.com</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Status Lisensi:</span>
+                <span className="font-medium text-emerald-700">Full Access (Agency Tier)</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Model AI Aktif:</span>
+                <span className="font-mono text-slate-900">gemini-3.5-flash</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Kunci API Gemini:</span>
+                <span className="font-mono text-emerald-700">Terhubung (AI Studio Secrets)</span>
+              </div>
+            </div>
+            <p className="text-[11px] text-slate-500 leading-relaxed">
+              Untuk memperbarui API key, menambah kuota, atau mengganti billing, buka panel <strong>Settings &gt; Secrets</strong> di AI Studio.
+            </p>
+          </div>
         </div>
       </div>
 

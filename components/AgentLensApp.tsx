@@ -10,6 +10,7 @@ import {
   Menu,
   Plus,
   SearchCheck,
+  User,
   Wrench,
   X,
 } from 'lucide-react';
@@ -18,6 +19,7 @@ import { buildStaticAuditFromFetch } from '@/lib/audit-engine';
 import { COPY, type NavSection } from '@/lib/i18n';
 import { INITIAL_PROJECTS, type ProjectDataset } from '@/lib/seed-data';
 import type { AgentTaskRun, Language, ModelRunResult, PromptItem, StaticSiteAudit } from '@/lib/types';
+import AccountView from './AccountView';
 import ActionCenterView from './ActionCenterView';
 import AgentAuditView from './AgentAuditView';
 import CrawlerLogsView from './CrawlerLogsView';
@@ -239,6 +241,7 @@ export default function AgentLensApp() {
     { id: 'crawler-logs', label: t.nav['crawler-logs'], icon: FileSearch },
     { id: 'action-center', label: t.nav['action-center'], icon: Wrench },
     { id: 'reports-pricing', label: t.nav['reports-pricing'], icon: FileBarChart2 },
+    { id: 'account', label: t.nav.account, icon: User },
   ];
 
   const sidebarContent = (
