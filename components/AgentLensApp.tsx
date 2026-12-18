@@ -21,6 +21,7 @@ import { COPY, type NavSection } from '@/lib/i18n';
 import { INITIAL_PROJECTS, type ProjectDataset } from '@/lib/seed-data';
 import type { AgentTaskRun, Language, ModelRunResult, PromptItem, StaticSiteAudit } from '@/lib/types';
 import AuthModal from './AuthModal';
+import ProjectManagerView from './ProjectManagerView';
 import ActionCenterView from './ActionCenterView';
 import AgentAuditView from './AgentAuditView';
 import CrawlerLogsView from './CrawlerLogsView';
@@ -482,6 +483,17 @@ export default function AgentLensApp() {
                   currentUser={currentUser}
                   onLogin={(u) => setCurrentUser(u)}
                   onLogout={() => setCurrentUser(null)}
+                />
+              )}
+              {activeSection === 'projects' && (
+                <ProjectManagerView
+                  projects={projects}
+                  activeProjectId={activeProjectId}
+                  lang={lang}
+                  onSelectProject={setActiveProjectId}
+                  onDeleteProject={handleDeleteProject}
+                  onUpdateProject={handleUpdateProject}
+                  onCreateProjectClick={() => setShowNewProjectModal(true)}
                 />
               )}
             </motion.div>
