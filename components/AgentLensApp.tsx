@@ -6,6 +6,7 @@ import {
   Bot,
   FileBarChart2,
   FileSearch,
+  Globe,
   LayoutDashboard,
   Menu,
   Plus,
@@ -239,6 +240,21 @@ export default function AgentLensApp() {
     setActiveSection('agent-audit');
   }
 
+  function handleDeleteProject(id: string) {
+    const next = { ...projects };
+    delete next[id];
+    if (Object.keys(next).length === 0) return;
+    persistProjects(next);
+    if (activeProjectId === id) {
+      setActiveProjectId(Object.keys(next)[0]);
+    }
+  }
+
+  function handleUpdateProject(updatedProj: ProjectDataset) {
+    const id = updatedProj.brand.id;
+    persistProjects({ ...projects, [id]: updatedProj });
+  }
+
   const navItems: { id: NavSection; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'overview', label: t.nav.overview, icon: LayoutDashboard },
     { id: 'visibility', label: t.nav.visibility, icon: SearchCheck },
@@ -247,6 +263,7 @@ export default function AgentLensApp() {
     { id: 'action-center', label: t.nav['action-center'], icon: Wrench },
     { id: 'reports-pricing', label: t.nav['reports-pricing'], icon: FileBarChart2 },
     { id: 'account', label: t.nav.account, icon: User },
+    { id: 'projects', label: t.nav.projects, icon: Globe },
   ];
 
   const sidebarContent = (

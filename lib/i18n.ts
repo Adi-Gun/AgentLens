@@ -7,7 +7,8 @@ export type NavSection =
   | 'crawler-logs'
   | 'action-center'
   | 'reports-pricing'
-  | 'account';
+  | 'account'
+  | 'projects';
 
 export const COPY: Record<
   Language,
@@ -89,6 +90,7 @@ export const COPY: Record<
       'action-center': 'Action Center',
       'reports-pricing': 'Laporan & Paket',
       account: 'Akun & API',
+      projects: 'Kelola Proyek',
     },
     ctaNewAudit: 'Audit Situs Baru',
     projectLabel: 'Proyek Aktif',
@@ -165,6 +167,7 @@ export const COPY: Record<
       'action-center': 'Action Center',
       'reports-pricing': 'Reports & Plans',
       account: 'Account & API',
+      projects: 'Manage Projects',
     },
     ctaNewAudit: 'New Site Audit',
     projectLabel: 'Active Project',
