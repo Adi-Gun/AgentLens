@@ -1,0 +1,6 @@
+{
+  "name": "AgentLens — AEO, GEO & Agentic Browsing Intelligence",
+  "description": "Lacak kapan AI menyebut & mengutip brand-mu, uji apakah browser agent AI bisa memakai website-mu, dan analisa log crawler AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
