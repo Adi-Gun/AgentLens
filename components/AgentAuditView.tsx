@@ -564,7 +564,7 @@ export default function AgentAuditView({
               {liveAgentError && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 text-xs text-red-800 space-y-1.5"
+                  className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 text-xs text-red-800 space-y-2"
                 >
                   <div className="flex items-start gap-2">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -572,10 +572,48 @@ export default function AgentAuditView({
                   </div>
                   {(liveAgentErrorStatus === 429 ||
                     /429|quota|RESOURCE_EXHAUSTED/i.test(liveAgentError)) && (
-                    <p className="pl-6 text-[11px] text-red-700 leading-relaxed">
-                      Agent Live memakai kuota Gemini API. Tunggu ~60 detik atau atur kunci berbayar via{' '}
-                      <strong>Settings &gt; Secrets</strong>. Anda tetap dapat memutar trace T1–T6 di bawah atau memakai <strong>Audit Statis</strong> tanpa kuota API.
-                    </p>
+                    <div className="pl-6 space-y-2">
+                      <p className="text-[11px] text-red-700 leading-relaxed">
+                        Agent Live memakai kuota Gemini API. Tunggu ~60 detik atau atur kunci berbayar via{' '}
+                        <strong>Settings &gt; Secrets</strong>. Anda dapat menjalankan demo agen offline instan di bawah ini:
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const mockRun: AgentTaskRun = {
+                            id: `demo-agent-${Date.now()}`,
+                            scenarioCode: liveScenarioCode,
+                            title: 'Simulasi Tugas Browser Agent (Mode Demo)',
+                            goal: 'Evaluasi alur tugas browser agent pada situs target dengan data simulasi offline.',
+                            targetUrl: liveAgentUrl || project.staticAudit.url,
+                            isLive: false,
+                            profile: selectedProfile,
+                            success: true,
+                            stepsTaken: 4,
+                            totalDurationMs: 1420,
+                            estimatedCostUsd: 0.0,
+                            steps: [
+                              { stepNumber: 1, action: 'navigate', target: 'Buka URL Target', selector: 'document', status: 'ok', durationMs: 310, httpStatus: 200, domNote: 'Halaman berhasil dimuat dalam mode simulasi offline.', mockViewportLabel: 'Desktop Chromium' },
+                              { stepNumber: 2, action: 'locate', target: 'Cari Tombol Harga/Kontak', selector: 'a[href*="harga"]', status: 'ok', durationMs: 250, domNote: 'Tautan navigasi harga ditemukan.', mockViewportLabel: 'Desktop Chromium' },
+                              { stepNumber: 3, action: 'click', target: 'Klik Tautan Paket', selector: 'a[href*="harga"]', status: 'ok', durationMs: 400, httpStatus: 200, domNote: 'Navigasi ke halaman harga berhasil.', mockViewportLabel: 'Desktop Chromium' },
+                              { stepNumber: 4, action: 'extract', target: 'Ekstrak Nominal Harga', selector: '.price-tag', status: 'ok', durationMs: 460, domNote: 'Informasi harga paket berhasil dibaca oleh agent.', mockViewportLabel: 'Desktop Chromium' },
+                            ],
+                            competitorComparison: [
+                              { name: project.brand.name, success: true, steps: 4, durationMs: 1420 },
+                              ...(project.brand.competitors || []).slice(0, 2).map((c) => ({ name: c.name, success: true, steps: 4, durationMs: 1500 })),
+                            ],
+                          };
+                          onAddAgentRun(mockRun);
+                          setSelectedRunId(mockRun.id);
+                          setLiveAgentError(null);
+                          setLiveAgentErrorStatus(null);
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700 shadow-xs"
+                      >
+                        <Bot className="h-3.5 w-3.5" />
+                        Jalankan Demo Agen Offline Instan
+                      </button>
+                    </div>
                   )}
                 </div>
               )}

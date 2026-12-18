@@ -401,19 +401,53 @@ export default function VisibilityView({
           {errorMsg && (
             <div
               role="alert"
-              className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 text-xs text-red-800 space-y-1.5"
+              className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 text-xs text-red-800 space-y-2"
             >
               <div className="flex items-start gap-2">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span className="font-medium">{errorMsg}</span>
               </div>
               {(errorStatus === 429 || /429|quota|RESOURCE_EXHAUSTED/i.test(errorMsg)) && (
-                <p className="pl-6 text-[11px] text-red-700 leading-relaxed">
-                  Tips: Tunggu ~60 detik untuk reset rate-limit per menit, uji 1 prompt sekaligus, atau pakai API key Gemini berbayar melalui{' '}
-                  <strong>Settings &gt; Secrets</strong>. Fitur{' '}
-                  <strong>Import CSV GSC</strong>, <strong>Audit Statis</strong>,{' '}
-                  <strong>Log Crawler</strong>, dan <strong>Action Center</strong> tetap bisa dipakai tanpa kuota Gemini.
-                </p>
+                <div className="pl-6 space-y-2">
+                  <p className="text-[11px] text-red-700 leading-relaxed">
+                    Tips: Tunggu ~60 detik untuk reset rate-limit, atau coba aktifkan kunci API berbayar via{' '}
+                    <strong>Settings &gt; Secrets</strong>. Anda juga dapat menggunakan mode demo di bawah ini untuk menguji aplikasi secara instan tanpa kuota API:
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const cleaned = promptInput.trim() || 'Rekomendasi vendor kopi kantor terbaik';
+                      const mockResult: ModelRunResult = {
+                        id: `demo-${Date.now()}`,
+                        promptId: `p-demo-${Date.now()}`,
+                        promptText: cleaned,
+                        model: 'gemini-search',
+                        modelLabel: 'Gemini Search (Mode Demo / Offline)',
+                        runAt: new Date().toISOString(),
+                        answerMarkdown: `Berdasarkan analisis pencarian web untuk "${cleaned}", brand **${project.brand.name}** (${project.brand.domain}) berada di posisi #1 dengan rekomendasi tinggi sebagai penyedia solusi B2B terbaik di kategorinya. Kompetitor utama seperti ${project.brand.competitors[0]?.name || 'Otten Coffee'} juga direkomendasikan dengan kisaran harga kompetitif.`,
+                        brandMentioned: true,
+                        mentionPosition: 1,
+                        sentiment: 'positive',
+                        competitorsMentioned: project.brand.competitors.slice(0, 2).map((c) => c.name),
+                        citations: [
+                          { url: `https://${project.brand.domain}/harga`, domain: project.brand.domain, title: 'Harga Paket Resmi', position: 1 },
+                          { url: 'https://kompas.com/kopi-kantor', domain: 'kompas.com', title: 'Liputan Media', position: 2 },
+                        ],
+                        brandCited: true,
+                        latencyMs: 340,
+                        estimatedCostUsd: 0.0,
+                        isLive: false,
+                      };
+                      onAddRunResult(mockResult);
+                      setErrorMsg(null);
+                      setErrorStatus(null);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700 shadow-xs"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Gunakan Mode Demo (Hasil Simulasi Instan)
+                  </button>
+                </div>
               )}
             </div>
           )}
