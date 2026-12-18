@@ -19,7 +19,7 @@ import { buildStaticAuditFromFetch } from '@/lib/audit-engine';
 import { COPY, type NavSection } from '@/lib/i18n';
 import { INITIAL_PROJECTS, type ProjectDataset } from '@/lib/seed-data';
 import type { AgentTaskRun, Language, ModelRunResult, PromptItem, StaticSiteAudit } from '@/lib/types';
-import AccountView from './AccountView';
+import AuthModal from './AuthModal';
 import ActionCenterView from './ActionCenterView';
 import AgentAuditView from './AgentAuditView';
 import CrawlerLogsView from './CrawlerLogsView';
@@ -31,6 +31,11 @@ const STORAGE_KEY = 'agentlens_projects_v1';
 const LANG_STORAGE_KEY = 'agentlens_lang_v1';
 
 export default function AgentLensApp() {
+  const [currentUser, setCurrentUser] = useState<{ name: string; email: string; role: string } | null>({
+    name: 'Aadi Gunawan',
+    email: 'aadi.gunawan17@gmail.com',
+    role: 'Full Access (Agency Tier)',
+  });
   const [projects, setProjects] = useState<Record<string, ProjectDataset>>(INITIAL_PROJECTS);
   const [activeProjectId, setActiveProjectId] = useState<string>('kopinusa');
   const [activeSection, setActiveSection] = useState<NavSection>('overview');
@@ -454,7 +459,14 @@ export default function AgentLensApp() {
                   onUpdateAgencyName={handleUpdateAgencyName}
                 />
               )}
-              {activeSection === 'account' && <AccountView lang={lang} />}
+              {activeSection === 'account' && (
+                <AuthModal
+                  lang={lang}
+                  currentUser={currentUser}
+                  onLogin={(u) => setCurrentUser(u)}
+                  onLogout={() => setCurrentUser(null)}
+                />
+              )}
             </motion.div>
           </AnimatePresence>
         </main>
