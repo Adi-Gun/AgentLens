@@ -454,6 +454,7 @@ export default function AgentLensApp() {
                   onUpdateAgencyName={handleUpdateAgencyName}
                 />
               )}
+              {activeSection === 'account' && <AccountView lang={lang} />}
             </motion.div>
           </AnimatePresence>
         </main>
