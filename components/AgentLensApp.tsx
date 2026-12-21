@@ -22,6 +22,7 @@ import { INITIAL_PROJECTS, type ProjectDataset } from '@/lib/seed-data';
 import type { AgentTaskRun, Language, ModelRunResult, PromptItem, StaticSiteAudit } from '@/lib/types';
 import AuthModal from './AuthModal';
 import ProjectManagerView from './ProjectManagerView';
+import ContentStudioView from './ContentStudioView';
 import ActionCenterView from './ActionCenterView';
 import AgentAuditView from './AgentAuditView';
 import CrawlerLogsView from './CrawlerLogsView';
@@ -495,6 +496,9 @@ export default function AgentLensApp() {
                   onUpdateProject={handleUpdateProject}
                   onCreateProjectClick={() => setShowNewProjectModal(true)}
                 />
+              )}
+              {activeSection === 'content-studio' && (
+                <ContentStudioView project={activeProject} lang={lang} />
               )}
             </motion.div>
           </AnimatePresence>

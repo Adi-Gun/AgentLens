@@ -8,7 +8,8 @@ export type NavSection =
   | 'action-center'
   | 'reports-pricing'
   | 'account'
-  | 'projects';
+  | 'projects'
+  | 'content-studio';
 
 export const COPY: Record<
   Language,
@@ -91,6 +92,7 @@ export const COPY: Record<
       'reports-pricing': 'Laporan & Paket',
       account: 'Akun & API',
       projects: 'Kelola Proyek',
+      'content-studio': 'AEO Content Studio',
     },
     ctaNewAudit: 'Audit Situs Baru',
     projectLabel: 'Proyek Aktif',
@@ -168,6 +170,7 @@ export const COPY: Record<
       'reports-pricing': 'Reports & Plans',
       account: 'Account & API',
       projects: 'Manage Projects',
+      'content-studio': 'AEO Content Studio',
     },
     ctaNewAudit: 'New Site Audit',
     projectLabel: 'Active Project',
